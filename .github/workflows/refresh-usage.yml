@@ -1,0 +1,54 @@
+name: Refresh usage data
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-usage.yml"
+      - "scripts/refresh-data.mjs"
+      - "src/openkodo.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openkodo-usage-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch usage from OpenKodo
+        env:
+          OPENKODO_API_KEY: ${{ secrets.OPENKODO_API_KEY }}
+        run: node scripts/refresh-data.mjs .work/usage.json
+
+      - name: Publish sanitized data to the data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p .work/publish
+          cp .work/usage.json .work/publish/usage.json
+          cd .work/publish
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add usage.json
+          git commit -q -m "Update usage data"
+          AUTH="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c "http.extraHeader=Authorization: Basic ${AUTH}" push --force \
+            "https://github.com/${GITHUB_REPOSITORY}.git" data:refs/heads/data

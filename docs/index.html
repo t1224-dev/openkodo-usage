@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0f0d">
+  <meta name="description" content="OpenKodo の使用量（残りクレジット、5時間・7日間の枠）を表示します。">
+  <title>OpenKodo 使用量</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+  <meta name="usage-api" content="https://raw.githubusercontent.com/t1224-dev/openkodo-usage/data/usage.json">
+  <meta name="refresh-seconds" content="60">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ</a>
+  <div class="page">
+    <header class="top">
+      <h1 class="site-title"><span class="site-brand">OpenKodo</span><span class="site-section">使用量</span></h1>
+      <div class="status">
+        <p class="plan" id="plan">—</p>
+        <p class="updated"><span class="dot" id="dot" data-state="loading" aria-hidden="true"></span><span id="updated">読み込み中…</span></p>
+        <button class="reload" id="reload" type="button">再読み込み</button>
+      </div>
+    </header>
+
+    <main id="main" aria-busy="true">
+      <p class="notice" id="notice" role="status" hidden></p>
+
+      <section class="summary" aria-label="クレジットと今月の使用量">
+        <div class="credits">
+          <h2 class="label">残りクレジット</h2>
+          <p class="hero-figure" id="credits">$—</p>
+        </div>
+        <div class="month">
+          <div class="month-head">
+            <h2 class="label" id="label-month">今月</h2>
+            <p class="month-pct" id="pct-month">—</p>
+          </div>
+          <div class="meter meter--slim" id="meter-month">
+            <progress max="100" value="0" aria-labelledby="label-month"></progress>
+          </div>
+          <div class="month-foot">
+            <p class="amount" id="amount-month">—</p>
+            <p class="countdown">更新まで <span id="reset-month">—</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="windows" aria-label="利用枠">
+        <article class="window">
+          <div class="window-head">
+            <h2 class="window-label" id="label-5h">5時間</h2>
+            <p class="window-pct" id="pct-5h">—</p>
+          </div>
+          <div class="meter" id="meter-5h">
+            <progress max="100" value="0" aria-labelledby="label-5h"></progress>
+          </div>
+          <div class="meter-scale" aria-hidden="true"><span>0</span><span>50</span><span>100%</span></div>
+          <div class="window-foot">
+            <p class="amount" id="amount-5h">—</p>
+            <p class="countdown">解放まで <span id="reset-5h">—</span></p>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="window-head">
+            <h2 class="window-label" id="label-7d">7日間</h2>
+            <p class="window-pct" id="pct-7d">—</p>
+          </div>
+          <div class="meter" id="meter-7d">
+            <progress max="100" value="0" aria-labelledby="label-7d"></progress>
+          </div>
+          <div class="meter-scale" aria-hidden="true"><span>0</span><span>50</span><span>100%</span></div>
+          <div class="window-foot">
+            <p class="amount" id="amount-7d">—</p>
+            <p class="countdown">解放まで <span id="reset-7d">—</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="requests" aria-labelledby="label-requests">
+        <h2 class="label" id="label-requests">リクエスト</h2>
+        <dl class="request-grid">
+          <div class="request-item">
+            <dt>5時間</dt>
+            <dd><span class="request-value" id="req-5h">—</span><span class="request-limit"> / <span id="req-5h-limit">—</span></span></dd>
+          </div>
+          <div class="request-item">
+            <dt>7日間</dt>
+            <dd><span class="request-value" id="req-7d">—</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <details class="breakdown" id="breakdown">
+        <summary>直近7日間の内訳</summary>
+        <dl class="breakdown-grid" id="breakdown-grid"></dl>
+      </details>
+    </main>
+
+    <footer class="foot">
+      <p><span id="refresh-note">30秒ごとに自動更新</span> ・ データ元 <a href="https://openkodo.ai/dashboard" target="_blank" rel="noopener noreferrer">OpenKodo</a></p>
+      <noscript><p class="noscript">このページの自動更新には JavaScript が必要です。</p></noscript>
+    </footer>
+  </div>
+</body>
+</html>

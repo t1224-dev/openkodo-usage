@@ -1,0 +1,15 @@
+{
+  "name": "openkodo-usage-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted OpenKodo usage dashboard for viewing outside the terminal",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build:pages": "node scripts/build-pages.mjs"
+  }
+}
