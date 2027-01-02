@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "fetched_at": "2027-01-02T16:30:34.472Z",
+  "stale": false,
+  "plan": "Lite",
+  "credits": {
+    "remaining_usd": 54.103611,
+    "included_usd": 60,
+    "used_usd": 5.896389
+  },
+  "month": {
+    "used_pct": 9.82,
+    "ends_at": "2027-01-17T01:27:21.000Z"
+  },
+  "windows": {
+    "five_hours": {
+      "used_pct": 0.97,
+      "used_usd": 0.087966,
+      "limit_usd": 9,
+      "resets_at": "2027-01-02T17:27:21.000Z",
+      "requests": 41,
+      "requests_limit": 30000
+    },
+    "seven_days": {
+      "used_pct": 0.59,
+      "used_usd": 0.10799,
+      "limit_usd": 18,
+      "resets_at": "2027-01-07T01:27:21.000Z",
+      "requests": 53,
+      "requests_limit": null
+    }
+  },
+  "model_windows": [
+    {
+      "model": "deepseek-v4.1-flash-1214",
+      "used": 41,
+      "limit": 4347
+    }
+  ],
+  "recent": {
+    "requests": 3326,
+    "succeeded": 3295,
+    "failed": 31,
+    "input_tokens": 395404765,
+    "output_tokens": 3122492,
+    "cached_tokens": 384154791,
+    "cache_hit_pct": 97.15482083277372
+  },
+  "source": "github-actions"
+}
